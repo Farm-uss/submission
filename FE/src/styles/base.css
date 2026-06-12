@@ -1,0 +1,106 @@
+@layer base {
+  :root {
+    --vh: 100%;
+    --font-family:
+      'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+      'Apple SD Gothic Neo', 'Noto Sans KR', Arial, sans-serif;
+
+    --font-family-unbounded: 'Unbounded', sans-serif;
+  }
+
+  html {
+    font-family: var(--font-family);
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+
+    /* ✨ [수정] 부드러운 스크롤은 안쪽 컨테이너에서 처리하도록 제거 */
+    /* scroll-behavior: smooth; */
+
+    font-size: clamp(45%, 1vw + 0.5rem, 62.5%);
+
+    /* ✨ [추가] 높이를 유동적(dvh)으로 고정하고 전체 스크롤 원천 차단 */
+    height: 100dvh;
+    overflow: hidden;
+
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    .recharts-wrapper *,
+    .recharts-surface *,
+    .recharts-wrapper:focus,
+    .recharts-surface:focus {
+      outline: none !important;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ✨ [수정] overflow-auto를 삭제해서 바깥 도화지가 안 밀리게 함 */
+    @apply bg-white;
+  }
+
+  /* ✨ [수정] 모든 최상위 컨테이너가 화면 높이를 꽉 채우도록 설정 */
+  html,
+  body,
+  #root {
+    @apply w-full h-full overflow-hidden;
+  }
+
+  body {
+    touch-action: manipulation;
+    background-size: 100%;
+    background-repeat: repeat;
+
+    /* ✨ [추가] 아이폰에서 드래그 시 배경이 하얗게 들리는 현상(Bouncing) 방지 */
+    position: fixed;
+
+    @apply flex justify-center;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    font-synthesis: none;
+  }
+
+  img,
+  a {
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+
+  a {
+    @apply no-underline text-inherit;
+  }
+
+  ul,
+  ol,
+  li {
+    @apply list-none m-0 p-0;
+  }
+
+  table {
+    @apply w-full border-collapse;
+  }
+
+  input,
+  textarea,
+  select {
+    @apply outline-none border-none bg-transparent;
+    font-family: inherit;
+  }
+
+  button {
+    @apply cursor-pointer p-0;
+    font-family: inherit;
+  }
+
+  textarea {
+    resize: none;
+  }
+
+  select:focus,
+  input:focus {
+    @apply outline-none;
+  }
+}
